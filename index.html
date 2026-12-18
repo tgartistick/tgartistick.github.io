@@ -1,159 +1,333 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" class="locked">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>artistick</title>
-<meta name="description" content="я не убирала.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Neucha&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>artistick — переходник</title>
+  <meta name="description" content="Мрачный переходник artistick: telegram-ссылки, манифест и один трек.">
+  <meta name="theme-color" content="#060606">
+  <meta property="og:title" content="artistick — переходник">
+  <meta property="og:description" content="HATE PEOPLE ♥ LOVE LARP. Мрачный переходник: ссылки и один трек.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hate-people-love-larp.png">
+  <link rel="icon" type="image/jpeg" href="assets/img/artistick-logo-bright.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript>
+    <style>
+      html.locked, html.locked body { overflow: auto; height: auto; }
+      #gate { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
 </head>
-<body class="page page--door">
+<body>
 
-<div class="wall" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">К содержанию</a>
 
-<!-- ---------- дверь ---------- -->
-<div class="view view--door is-active" data-view="door">
+  <!-- музыка -->
+  <audio id="audio" src="assets/audio/tuesday-sinister-larp-sped-up.mp3" loop preload="auto"></audio>
 
-  <img class="eye-ghost" src="assets/img/eye.gif" alt="" aria-hidden="true">
+  <!-- фоновые эффекты -->
+  <canvas id="ash" aria-hidden="true"></canvas>
+  <div class="fx fx-grain" aria-hidden="true"></div>
+  <div class="fx fx-scan" aria-hidden="true"></div>
+  <div class="fx fx-vignette" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
-  <main class="door">
-    <div class="paper door__paper">
-      <span class="tape tape--tl" aria-hidden="true"></span>
-      <span class="tape tape--br" aria-hidden="true"></span>
-
-      <p class="scrawl scrawl--top">снова ты.</p>
-
-      <h1 class="door__title">я не<br>убирала.</h1>
-
-      <p class="door__lead">чашка на подоконнике<br>остыла дважды.</p>
-
-      <a class="door__enter" href="./" data-enter>
-        <span class="door__enter-word">войти</span>
-        <svg class="door__stroke" viewBox="0 0 190 14" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M3 9 C 30 3, 62 12, 92 6 S 150 2, 187 8"/>
-          <path d="M6 12 C 40 7, 76 13, 110 9 S 160 6, 184 11" opacity=".55"/>
-        </svg>
-      </a>
-
-      <p class="door__scribble">дверь опять<br>была открыта.</p>
+  <!-- вход -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-glow" aria-hidden="true"></div>
+    <div class="gate-inner">
+      <img class="gate-logo" src="assets/img/artistick-logo-bright.jpg" alt="" width="96" height="96">
+      <p class="gate-eyebrow">// персональный переходник //</p>
+      <p class="gate-title glitch" id="gateTitle" data-text="ARTISTICK">ARTISTICK</p>
+      <p class="gate-sub">HATE PEOPLE <span>♥</span> LOVE LARP</p>
+      <button class="btn btn-primary gate-btn" id="enterBtn" type="button">
+        войти <span class="gate-btn-note">и включить звук</span>
+      </button>
+      <p class="gate-note">♪ внутри играет <b>Tuesday (Sinister Larp · Sped Up)</b> — Ascend, decaying</p>
+      <p class="gate-note gate-note--dim">звук можно выключить в любой момент</p>
     </div>
-
-    <p class="door__aside">не включай свет.</p>
-  </main>
-
-  <div class="door__foot">
-    <span>кв. 13 — комната, которой нет на плане</span>
   </div>
 
-</div>
-
-<!-- ---------- комната ---------- -->
-<div class="view view--room" data-view="room">
-
-  <header class="room-head">
-    <p class="room-head__where">комната, которой нет на плане</p>
-    <a class="room-head__back" href="./" data-back>← обратно в темноту</a>
+  <!-- шапка -->
+  <header class="site-head" id="siteHead">
+    <a class="brand" href="#top" aria-label="artistick — наверх">
+      <img src="assets/img/artistick-logo-bright.jpg" alt="" width="30" height="30">
+      <span>artistick</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#links">переходник</a>
+      <a href="#manifest">манифест</a>
+      <a href="#track">трек</a>
+    </nav>
+    <button class="sound-pill" id="soundToggle" type="button" aria-label="Выключить звук">
+      <svg class="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="M16.5 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M19 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
+      <svg class="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+      <span class="sound-label">звук: вкл</span>
+    </button>
   </header>
 
-  <main class="wallspace">
+  <main id="main">
 
-    <p class="whisper whisper--a" aria-hidden="true">я всё ещё<br>здесь</p>
-    <p class="whisper whisper--b" aria-hidden="true">ты слышишь?</p>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-bg-word" aria-hidden="true">ARTISTICK</div>
 
-    <!-- кто здесь -->
-    <article class="paper sheet sheet--name">
-      <span class="tape tape--tl" aria-hidden="true"></span>
-      <span class="tape tape--tr" aria-hidden="true"></span>
+      <div class="hero-float hero-float--right" aria-hidden="true">
+        <div class="orb"><img src="assets/img/artistick-logo-bright.jpg" alt="" width="640" height="640"></div>
+      </div>
 
-      <p class="scrawl scrawl--top">тут живёт</p>
-      <h1 class="sheet__name">artistick</h1>
-      <p class="sheet__lead">я всё ещё здесь.<br>наверное.</p>
-      <p class="typed">@artlstlck</p>
-    </article>
+      <img class="hero-sticker" src="assets/gifs/grunge_smiley.gif" alt="" aria-hidden="true" width="86" height="86" loading="lazy">
 
-    <!-- глаз -->
-    <figure class="photo">
-      <span class="tape tape--top" aria-hidden="true"></span>
-      <img src="assets/img/eye.gif" alt="глаз, который смотрит" width="640" height="640">
-      <figcaption>оно моргает, когда я отворачиваюсь</figcaption>
-    </figure>
+      <div class="hero-inner">
+        <div class="avatar-ring reveal">
+          <svg class="ring" viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <path id="ringPath" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0"/>
+            </defs>
+            <text>
+              <textPath href="#ringPath" startOffset="0" textLength="740" lengthAdjust="spacing">HATE PEOPLE ✦ LOVE LARP ✦ ARTISTICK ✦&#160;</textPath>
+            </text>
+          </svg>
+          <img class="avatar" src="assets/img/avatar.jpg" alt="Аватарка artistick: жёлтый смеющийся смайлик на чёрном фоне" width="640" height="640">
+        </div>
 
-    <!-- вторая записка -->
-    <article class="paper sheet sheet--note">
-      <span class="tape tape--tl" aria-hidden="true"></span>
-      <span class="stain stain--note" aria-hidden="true"></span>
+        <p class="hero-eyebrow reveal" style="--d:80ms">// персональный переходник //</p>
+        <h1 class="hero-title glitch reveal" data-text="ARTISTICK" style="--d:140ms">ARTISTICK</h1>
+        <p class="hero-tagline reveal" style="--d:220ms">HATE PEOPLE <span class="heart">♥</span> LOVE LARP</p>
+        <p class="hero-lead reveal" style="--d:300ms">Мрачный уголок интернета. Ссылки и один трек.</p>
 
-      <p class="scrawl">я выключаю свет,<br>чтобы не видеть,<br>как оно смотрит.</p>
-      <p class="scrawl scrawl--red scrawl--aside">но оно не спит.</p>
-      <p class="typed typed--foot">написано ночью, без даты</p>
-    </article>
+        <div class="hero-cta reveal" style="--d:380ms">
+          <a class="btn btn-primary" href="https://t.me/artistickperehod" target="_blank" rel="noopener">
+            перейти в telegram
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://t.me/artlstlck" target="_blank" rel="noopener">написать @artlstlck</a>
+        </div>
 
-    <!-- обрывок -->
-    <p class="scrap">если станет тихо —<br>не оборачивайся.</p>
+        <button class="status-chip reveal" id="statusChip" type="button" style="--d:440ms" title="Нажми, чтобы сменить статус">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label">статус:</span>
+          <span class="status-value" id="statusValue">онлайн</span>
+          <span class="status-hint" aria-hidden="true">↻</span>
+        </button>
+      </div>
 
-    <!-- телеграм -->
-    <article class="paper sheet sheet--contact">
-      <span class="tape tape--tl" aria-hidden="true"></span>
-      <span class="tape tape--br" aria-hidden="true"></span>
+      <a class="scroll-hint" href="#links" aria-label="Листай вниз">листай вниз <span aria-hidden="true">↓</span></a>
+    </section>
 
-      <p class="scrawl scrawl--top">если ещё помнишь,<br>как звучит мой голос —</p>
+    <!-- бегущие строки -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>HATE PEOPLE</span><span class="red">♥</span><span class="outline">LOVE LARP</span><span class="star">✦</span><span>ARTISTICK</span><span class="star">✦</span><span class="outline">HATE PEOPLE</span><span class="red">♥</span><span>LOVE LARP</span><span class="star">✦</span><span class="red">ARTISTICK</span><span class="star">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>HATE PEOPLE</span><span class="red">♥</span><span class="outline">LOVE LARP</span><span class="star">✦</span><span>ARTISTICK</span><span class="star">✦</span><span class="outline">HATE PEOPLE</span><span class="red">♥</span><span>LOVE LARP</span><span class="star">✦</span><span class="red">ARTISTICK</span><span class="star">✦</span>
+        </div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>переходник</span><span>✦</span><span>@artistickperehod</span><span>✦</span><span>t.me/artistickperehod</span><span>✦</span><span>@artlstlck</span><span>✦</span><span>tuesday (sinister larp · sped up)</span><span>✦</span><span>на репите</span><span>✦</span>
+        </div>
+        <div class="ticker-group">
+          <span>переходник</span><span>✦</span><span>@artistickperehod</span><span>✦</span><span>t.me/artistickperehod</span><span>✦</span><span>@artlstlck</span><span>✦</span><span>tuesday (sinister larp · sped up)</span><span>✦</span><span>на репите</span><span>✦</span>
+        </div>
+      </div>
+    </div>
 
-      <a class="contact" href="https://t.me/artlstlck" target="_blank" rel="noopener">
-        <span class="contact__avatar">
-          <img src="assets/img/avatar.jpg" alt="аватар artistick" width="512" height="512" loading="lazy">
-        </span>
-        <span class="contact__text">
-          <span class="contact__name">Telegram</span>
-          <span class="contact__at">@artlstlck</span>
-        </span>
-        <span class="contact__arrow" aria-hidden="true">↗</span>
-      </a>
+    <!-- 01 / ПЕРЕХОДНИК -->
+    <section class="section" id="links">
+      <header class="sec-head reveal">
+        <div>
+          <span class="sec-num">01 //</span>
+          <h2 class="sec-title">Переходник</h2>
+        </div>
+      </header>
 
-      <p class="typed typed--foot">t.me/artlstlck — я отвечу не сразу</p>
-    </article>
+      <div class="links-grid">
+        <a class="link-card link-card--main reveal" href="https://t.me/artistickperehod" target="_blank" rel="noopener">
+          <span class="link-ghost" aria-hidden="true">01</span>
+          <div class="link-top">
+            <span class="link-avatar link-avatar--logo"><img src="assets/img/artistick-logo-bright.jpg" alt="Аватарка переходника artistick" width="640" height="640"></span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+            </span>
+          </div>
+          <span class="kicker">telegram · главный переходник</span>
+          <h3 class="link-title">Переходник</h3>
+          <p class="link-desc">Главная дверь. Всё, что нужно — внутри: без лишних слов и вопросов.</p>
+          <span class="link-handle"><span>t.me/artistickperehod</span><span class="handle-go">открыть</span></span>
+        </a>
 
-    <!-- звук -->
-    <aside class="paper sheet sheet--sound">
-      <span class="tape tape--top" aria-hidden="true"></span>
-      <p class="typed">сейчас играет</p>
-      <p class="sound__track">dan salvato —<br>i still love you</p>
-      <button class="sound__btn" type="button" data-sound>
-        <span data-sound-text>выключить</span>
-      </button>
-      <p class="sound__note">играет, пока ты не уйдёшь.</p>
-    </aside>
+        <a class="link-card reveal" href="https://t.me/artlstlck" target="_blank" rel="noopener" style="--d:120ms">
+          <span class="link-ghost" aria-hidden="true">02</span>
+          <div class="link-top">
+            <span class="link-avatar"><img src="assets/img/avatar.jpg" alt="Аватарка @artlstlck: жёлтый смеющийся смайлик" width="640" height="640"></span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
+            </span>
+          </div>
+          <span class="kicker">telegram · юз</span>
+          <h3 class="link-title">Личка</h3>
+          <p class="link-desc">Написать напрямую. Если есть что сказать — или просто скинуть стикер.</p>
+          <span class="link-handle"><span>@artlstlck</span><span class="handle-go">написать</span></span>
+        </a>
+      </div>
 
-    <!-- магазин -->
-    <article class="paper sheet sheet--shop">
-      <span class="tape tape--tl" aria-hidden="true"></span>
-      <span class="tape tape--br" aria-hidden="true"></span>
+    </section>
 
-      <p class="scrawl scrawl--top">если хочешь что-то забрать —</p>
+    <!-- 02 / МАНИФЕСТ -->
+    <section class="section" id="manifest">
+      <header class="sec-head reveal">
+        <div>
+          <span class="sec-num">02 //</span>
+          <h2 class="sec-title">Манифест</h2>
+        </div>
+      </header>
 
-      <a class="contact contact--shop" href="https://t.me/artifizshop" target="_blank" rel="noopener">
-        <span class="contact__avatar contact__avatar--logo">
-          <img src="assets/img/shop.jpg" alt="логотип artistick" width="640" height="640" loading="lazy">
-        </span>
-        <span class="contact__text">
-          <span class="contact__name">artifizshop</span>
-          <span class="contact__at">@artifizshop</span>
-        </span>
-        <span class="contact__arrow" aria-hidden="true">↗</span>
-      </a>
+      <div class="manifest-grid">
+        <div class="collage reveal">
+          <figure class="polaroid">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/img/hate-people-love-larp.png" alt="Чёрно-белая манга-девушка в чёрной футболке с надписью HATE PEOPLE LOVE LARP" width="396" height="396">
+            <figcaption>
+              <span class="hand">hate people. love larp.</span>
+              <span class="pola-meta">— artistick, 2026</span>
+            </figcaption>
+          </figure>
+          <img class="collage-sticker collage-sticker--avatar" src="assets/img/avatar.jpg" alt="" aria-hidden="true" width="640" height="640">
+          <img class="collage-sticker collage-sticker--logo" src="assets/img/artistick-logo-bright.jpg" alt="" aria-hidden="true" width="640" height="640">
+        </div>
 
-      <p class="typed typed--foot">t.me/artifizshop — то, что не поместилось здесь</p>
-    </article>
+        <div class="manifest-copy reveal" style="--d:120ms">
+          <h3>Без <em>лишних</em> слов.</h3>
+          <p>Тут всё просто: ссылки и один трек.</p>
 
-    <p class="room-foot scrawl">закрой за собой, пожалуйста.</p>
+          <blockquote class="hand-quote">«спасибо, что зашёл.»</blockquote>
 
+          <div class="terminal" role="img" aria-label="Терминал: artistick — человек из интернета; переходник, манифест, трек; мизантропия 99.9 процента; в настроении — Tuesday (Sinister Larp – Sped Up)">
+            <div class="term-bar" aria-hidden="true">
+              <span class="term-dots"><i></i><i></i><i></i></span>
+              <span class="term-title">artistick@perehod: ~</span>
+            </div>
+            <div class="term-body">
+              <p><span class="t-p">$</span> whoami</p>
+              <p class="t-out">artistick <span class="t-c">// человек из интернета</span></p>
+              <p><span class="t-p">$</span> ls</p>
+              <p class="t-out">переходник&nbsp;&nbsp;&nbsp;манифест&nbsp;&nbsp;&nbsp;трек</p>
+              <p><span class="t-p">$</span> stats</p>
+              <p class="t-out"><span class="t-bar">■■■■■■■■■</span> 99.9% мизантропия</p>
+              <p><span class="t-p">$</span> mood</p>
+              <p class="t-out">«Tuesday (Sinister Larp – Sped Up)» <span class="cursor-blink" aria-hidden="true">▮</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 03 / САУНДТРЕК -->
+    <section class="section" id="track">
+      <div class="track-card reveal">
+        <div class="disc-wrap" aria-hidden="true">
+          <div class="disc">
+            <div class="disc-label"><img src="assets/img/artistick-logo-bright.jpg" alt="" width="640" height="640"></div>
+            <span class="disc-hole"></span>
+          </div>
+        </div>
+
+        <div class="track-info">
+          <p class="kicker">сейчас играет · на репите</p>
+          <h3 class="track-title">Tuesday <span>(Sinister Larp – Sped Up)</span></h3>
+          <p class="track-artist">Ascend, decaying</p>
+
+          <canvas class="viz" id="viz" aria-hidden="true"></canvas>
+
+          <div class="transport">
+            <button class="play-big js-play" type="button" data-play aria-label="Играть">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.7v14.6L19.5 12 8 4.7Z" fill="currentColor"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1" fill="currentColor"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1" fill="currentColor"/></svg>
+            </button>
+            <div class="seek-wrap">
+              <input class="range js-seek" id="seekBig" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка трека">
+              <div class="times"><span class="js-time">0:00</span><span class="js-dur">2:54</span></div>
+            </div>
+          </div>
+
+          <div class="track-aux">
+            <button class="icon-btn js-mute" type="button" aria-label="Выключить звук">
+              <svg class="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="M16.5 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M19 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
+              <svg class="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+            </button>
+            <input class="range range--vol js-vol" id="volBig" type="range" min="0" max="100" value="70" aria-label="Громкость">
+            <span class="vol-label">громкость <span class="js-vol-label">70%</span></span>
+            <button class="icon-btn js-restart" type="button" aria-label="Начать заново" title="Начать заново">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.9-6.4"/><path d="M3 4.5v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-</div>
+  <!-- ПОДВАЛ -->
+  <footer class="footer" id="footer">
+    <div class="footer-inner">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <img src="assets/img/artistick-logo-bright.jpg" alt="" width="58" height="58">
+          <p class="foot-name">ARTISTICK</p>
+        </div>
+        <nav class="foot-links" aria-label="Ссылки в подвале">
+          <a href="https://t.me/artistickperehod" target="_blank" rel="noopener">telegram-переходник ↗</a>
+          <a href="https://t.me/artlstlck" target="_blank" rel="noopener">@artlstlck ↗</a>
+          <a href="#top">наверх ↑</a>
+        </nav>
+      </div>
 
-<audio id="track" src="assets/audio/i-still-love-you.mp3" preload="auto" loop playsinline></audio>
-<script src="assets/js/sound.js"></script>
+      <div class="foot-mid">
+        <p class="visits">твоих заходов сюда: <span class="counter" id="visitCounter">000000</span></p>
+      </div>
+
+      <p class="foot-giant" aria-hidden="true">ARTISTICK</p>
+    </div>
+  </footer>
+
+  <!-- МИНИ-ПЛЕЕР -->
+  <div class="playerbar" id="playerbar" aria-label="Мини-плеер">
+    <button class="pb-play js-play" type="button" data-play aria-label="Играть">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.7v14.6L19.5 12 8 4.7Z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1" fill="currentColor"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1" fill="currentColor"/></svg>
+    </button>
+    <div class="pb-info">
+      <div class="pb-title">Ascend, decaying — Tuesday (Sinister Larp – Sped Up)</div>
+      <div class="pb-sub" id="pbSub">на репите · нажми ▶</div>
+    </div>
+    <div class="pb-progress">
+      <span class="pb-time js-time">0:00</span>
+      <input class="range js-seek" id="seekSticky" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка трека">
+      <span class="pb-time js-dur">2:54</span>
+    </div>
+    <div class="pb-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <button class="icon-btn js-mute" type="button" aria-label="Выключить звук">
+      <svg class="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="M16.5 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M19 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>
+      <svg class="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+    </button>
+    <input class="range range--vol pb-vol js-vol" id="volSticky" type="range" min="0" max="100" value="70" aria-label="Громкость">
+  </div>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
