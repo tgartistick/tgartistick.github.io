@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" class="locked">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,13 +17,11 @@
   <link rel="stylesheet" href="css/style.css">
   <noscript>
     <style>
-      html.locked, html.locked body { overflow: auto; height: auto; }
-      #gate { display: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
     </style>
   </noscript>
 </head>
-<body>
+<body class="entered">
 
   <a class="skip-link" href="#main">К содержанию</a>
 
@@ -37,22 +35,6 @@
   <div class="fx fx-vignette" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-
-  <!-- вход -->
-  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-    <div class="gate-glow" aria-hidden="true"></div>
-    <div class="gate-inner">
-      <img class="gate-logo" src="assets/img/artistick-logo-bright.jpg" alt="" width="96" height="96">
-      <p class="gate-eyebrow">// персональный переходник //</p>
-      <p class="gate-title glitch" id="gateTitle" data-text="ARTISTICK">ARTISTICK</p>
-      <p class="gate-sub">HATE PEOPLE <span>♥</span> LOVE LARP</p>
-      <button class="btn btn-primary gate-btn" id="enterBtn" type="button">
-        войти <span class="gate-btn-note">и включить звук</span>
-      </button>
-      <p class="gate-note">♪ внутри играет <b>Tuesday (Sinister Larp · Sped Up)</b> — Ascend, decaying</p>
-      <p class="gate-note gate-note--dim">звук можно выключить в любой момент</p>
-    </div>
-  </div>
 
   <!-- шапка -->
   <header class="site-head" id="siteHead">
@@ -79,6 +61,11 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-bg-word" aria-hidden="true">ARTISTICK</div>
 
+      <figure class="hero-eyes hero-eyes--float" aria-hidden="true">
+        <span class="tape"></span>
+        <img src="assets/img/eyes.jpg" alt="" width="750" height="300">
+      </figure>
+
       <div class="hero-float hero-float--right" aria-hidden="true">
         <div class="orb"><img src="assets/img/artistick-logo-bright.jpg" alt="" width="640" height="640"></div>
       </div>
@@ -98,12 +85,11 @@
           <img class="avatar" src="assets/img/avatar.jpg" alt="Аватарка artistick: жёлтый смеющийся смайлик на чёрном фоне" width="640" height="640">
         </div>
 
-        <p class="hero-eyebrow reveal" style="--d:80ms">// персональный переходник //</p>
-        <h1 class="hero-title glitch reveal" data-text="ARTISTICK" style="--d:140ms">ARTISTICK</h1>
-        <p class="hero-tagline reveal" style="--d:220ms">HATE PEOPLE <span class="heart">♥</span> LOVE LARP</p>
-        <p class="hero-lead reveal" style="--d:300ms">Мрачный уголок интернета. Ссылки и один трек.</p>
+        <h1 class="hero-title glitch reveal" data-text="ARTISTICK" style="--d:60ms">ARTISTICK</h1>
+        <p class="hero-tagline reveal" style="--d:140ms">HATE PEOPLE <span class="heart">♥</span> LOVE LARP</p>
+        <p class="hero-lead reveal" style="--d:220ms">Мрачный уголок интернета. Ссылки и один трек.</p>
 
-        <div class="hero-cta reveal" style="--d:380ms">
+        <div class="hero-cta reveal" style="--d:300ms">
           <a class="btn btn-primary" href="https://t.me/artistickperehod" target="_blank" rel="noopener">
             перейти в telegram
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg>
@@ -111,12 +97,17 @@
           <a class="btn btn-ghost" href="https://t.me/artlstlck" target="_blank" rel="noopener">написать @artlstlck</a>
         </div>
 
-        <button class="status-chip reveal" id="statusChip" type="button" style="--d:440ms" title="Нажми, чтобы сменить статус">
+        <button class="status-chip reveal" id="statusChip" type="button" style="--d:360ms" title="Нажми, чтобы сменить статус">
           <span class="status-dot" aria-hidden="true"></span>
           <span class="status-label">статус:</span>
           <span class="status-value" id="statusValue">онлайн</span>
           <span class="status-hint" aria-hidden="true">↻</span>
         </button>
+
+        <figure class="hero-eyes hero-eyes--inline" aria-hidden="true">
+          <span class="tape"></span>
+          <img src="assets/img/eyes.jpg" alt="" width="750" height="300" loading="lazy">
+        </figure>
       </div>
 
       <a class="scroll-hint" href="#links" aria-label="Листай вниз">листай вниз <span aria-hidden="true">↓</span></a>
@@ -190,7 +181,13 @@
       <header class="sec-head reveal">
         <div>
           <span class="sec-num">02 //</span>
-          <h2 class="sec-title">Манифест</h2>
+          <div class="sec-title-line">
+            <h2 class="sec-title">Манифест</h2>
+            <svg class="sec-sigil" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <path d="M50 4 96 50 50 96 4 50Z"/>
+              <path d="M82.5 17.5H17.5V82.5H82.5Z"/>
+            </svg>
+          </div>
         </div>
       </header>
 
@@ -297,6 +294,10 @@
       <div class="foot-mid">
         <p class="visits">твоих заходов сюда: <span class="counter" id="visitCounter">000000</span></p>
       </div>
+
+      <figure class="foot-watched" aria-hidden="true">
+        <img src="assets/img/vas-zametili.jpg" alt="" width="736" height="414" loading="lazy">
+      </figure>
 
       <p class="foot-giant" aria-hidden="true">ARTISTICK</p>
     </div>

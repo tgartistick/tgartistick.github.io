@@ -45,6 +45,30 @@
   const volLabels = $$('.js-vol-label');
 
   let analyser = null, freqData = null, audioCtx = null;
+  let audioStarted = false;
+  let userHasGestured = false;
+  let unlockArmed = false;
+  let audioHintTimer = null;
+
+  function showAudioHint() {
+    if (!TOAST) return;
+    TOAST.dataset.audioHint = '1';
+    TOAST.textContent = 'нажми в любом месте — включится музыка';
+    TOAST.classList.add('show');
+    clearTimeout(audioHintTimer);
+    audioHintTimer = setTimeout(() => {
+      TOAST.classList.remove('show');
+      TOAST.dataset.audioHint = '';
+    }, 7000);
+  }
+
+  function hideAudioHint() {
+    if (TOAST && TOAST.dataset.audioHint === '1') {
+      TOAST.classList.remove('show');
+      TOAST.dataset.audioHint = '';
+      clearTimeout(audioHintTimer);
+    }
+  }
 
   const fmt = (t) => {
     if (!isFinite(t) || t < 0) t = 0;
@@ -67,7 +91,11 @@
       b.classList.toggle('is-playing', playing);
       b.setAttribute('aria-label', playing ? 'Пауза' : 'Играть');
     });
-    if (pbSub) pbSub.textContent = playing ? 'сейчас играет · на репите' : 'на паузе · нажми ▶';
+    if (pbSub) {
+      pbSub.textContent = playing
+        ? 'сейчас играет · на репите'
+        : (audioStarted ? 'на паузе · нажми ▶' : 'клик в любом месте включит музыку');
+    }
   }
 
   function syncMuteState() {
@@ -98,10 +126,58 @@
 
   function togglePlay() {
     if (audio.paused || audio.ended) {
-      const p = audio.play();
-      if (p && p.catch) p.catch(() => toast('звук не запустился — попробуй ещё раз'));
+      startAudio();
     } else {
       audio.pause();
+    }
+  }
+
+  /* автозапуск без кнопки «войти»: пробуем сразу, а если браузер запретил —
+     трек стартует сам при первом клике / тапе / нажатии клавиши */
+  function onFirstGesture(e) {
+    userHasGestured = true;
+    const t = e.target;
+    if (t && t.closest && t.closest('[data-play]')) return; // кнопки play запускают сами
+    if (!audio.paused) return;
+    startAudio();
+  }
+
+  function armUnlock() {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    ['pointerdown', 'keydown', 'touchstart', 'touchend'].forEach((ev) =>
+      window.addEventListener(ev, onFirstGesture, { passive: true })
+    );
+  }
+
+  function disarmUnlock() {
+    if (!unlockArmed) return;
+    unlockArmed = false;
+    ['pointerdown', 'keydown', 'touchstart', 'touchend'].forEach((ev) =>
+      window.removeEventListener(ev, onFirstGesture)
+    );
+  }
+
+  function startAudio() {
+    if (userHasGestured) {
+      initAudioGraph();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    }
+    const p = audio.play();
+    if (p && p.then) {
+      p.then(() => {
+        audioStarted = true;
+        disarmUnlock();
+        hideAudioHint();
+        syncPlayState();
+      }).catch(() => {
+        armUnlock();
+        showAudioHint();
+        syncPlayState();
+      });
+    } else {
+      audioStarted = true;
+      disarmUnlock();
     }
   }
 
@@ -120,6 +196,12 @@
   audio.muted = store.get('artistick-muted', '0') === '1';
   audio.loop = true;
   ['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, syncPlayState));
+  audio.addEventListener('playing', () => {
+    audioStarted = true;
+    disarmUnlock();
+    hideAudioHint();
+    syncPlayState();
+  });
   audio.addEventListener('timeupdate', syncTime);
   audio.addEventListener('durationchange', syncTime);
   audio.addEventListener('loadedmetadata', () => { syncTime(); syncPlayState(); });
@@ -281,70 +363,21 @@
     revealEls.forEach((el) => io.observe(el));
   }
 
-  /* ---------- счётчик заходов ---------- */
+  /* ---------- запуск при открытии страницы ---------- */
   const visitCounter = $('#visitCounter');
   const prevVisits = parseInt(store.get('artistick-visits', '0'), 10) || 0;
-  if (visitCounter) visitCounter.textContent = String(prevVisits).padStart(6, '0');
+  const visits = prevVisits + 1;
+  store.set('artistick-visits', String(visits));
+  if (visitCounter) visitCounter.textContent = String(visits).padStart(6, '0');
 
-  /* ---------- вход ---------- */
-  const gate = $('#gate');
-  const enterBtn = $('#enterBtn');
-  const pageEls = [$('#siteHead'), $('#main'), $('.footer'), $('#playerbar')].filter(Boolean);
-  pageEls.forEach((el) => { try { el.inert = true; } catch (e) {} });
+  startReveal();
 
-  let entered = false;
-  function enter(silent) {
-    if (entered) return;
-    entered = true;
-
-    if (gate) {
-      gate.classList.add('is-open');
-      gate.setAttribute('aria-hidden', 'true');
-      setTimeout(() => { if (gate && gate.parentNode) gate.parentNode.removeChild(gate); }, 900);
-    }
-    html.classList.remove('locked');
-    body.classList.add('entered');
-    pageEls.forEach((el) => { try { el.inert = false; } catch (e) {} });
-
-    // счётчик
-    const visits = prevVisits + 1;
-    store.set('artistick-visits', String(visits));
-    if (visitCounter) visitCounter.textContent = String(visits).padStart(6, '0');
-
-    // музыка
-    initAudioGraph();
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    const p = audio.play();
-    if (p && p.catch) {
-      p.catch(() => {
-        if (!silent) setTimeout(() => toast('нажми ▶ на плеере, чтобы включить звук'), 500);
-      });
-    }
-
-    startReveal();
-
-    setTimeout(() => {
-      const first = $('.hero-cta .btn');
-      if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
-    }, 800);
-  }
-
-  if (gate) gate.addEventListener('click', () => enter());
-  else enter();
-
-  // сервисный режим для скриншотов/превью: ?skipgate=1
-  if (/[?&]skipgate=1/.test(location.search)) enter(true);
-
-  if (enterBtn) {
-    setTimeout(() => { try { enterBtn.focus({ preventScroll: true }); } catch (e) {} }, 80);
-  }
+  // пробуем запустить музыку сразу; если браузер запретил автоплей —
+  // трек стартует сам при первом взаимодействии со страницей
+  startAudio();
 
   /* ---------- клавиатура ---------- */
   document.addEventListener('keydown', (e) => {
-    if (!entered) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); }
-      return;
-    }
     const t = e.target;
     const tag = (t && t.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -365,7 +398,6 @@
   /* статусы без ларпа */
   const statuses = [
     'онлайн',
-    'слушаю tuesday',
     'не трогаю людей',
     'на связи',
     'в наушниках',
@@ -403,7 +435,7 @@
         dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
       }, { passive: true });
 
-      const hoverSel = 'a, button, input, label, .tile, .status-chip, .polaroid, .hero-float';
+      const hoverSel = 'a, button, input, label, .status-chip, .polaroid, .hero-float, .hero-eyes';
       window.addEventListener('mouseover', (e) => {
         const t = e.target;
         ring.classList.toggle('is-hover', !!(t && t.closest && t.closest(hoverSel)));
