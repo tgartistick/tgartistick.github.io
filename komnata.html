@@ -140,13 +140,10 @@
     .cmd-list::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.16); border-radius:3px; }
     .cmd{
       display:flex; align-items:center; gap:5px; width:100%; padding:6px 5px;
-      border:0; border-radius:4px; background:transparent; color:#d6d1c8; text-align:left;
-      font:500 11px/1.4 var(--mono); letter-spacing:0; cursor:pointer; white-space:nowrap;
-      transition:background .2s, color .2s, transform .2s var(--ease);
+      color:#d6d1c8; text-align:left; user-select:none;
+      font:500 11px/1.4 var(--mono); letter-spacing:0; white-space:nowrap;
     }
     .cmd::before{ content:"$"; color:var(--red); font-weight:700; }
-    .cmd:hover, .cmd:focus-visible{ background:rgba(255,43,43,.1); color:#fff; transform:translateX(2px); outline:none; }
-    .cmd:active{ transform:translateX(1px) scale(.98); }
 
     .hand{
       margin:26px 0 22px; color:#d8d2c8; transform:rotate(-1.5deg); text-align:center;
@@ -226,34 +223,34 @@
 
       <aside class="cmds" aria-label="Список команд">
         <p class="cmds-title">команды</p>
-        <div class="cmd-list" id="cmdList">
-          <button class="cmd" type="button" data-cmd="help">help</button>
-          <button class="cmd" type="button" data-cmd="whoami">whoami</button>
-          <button class="cmd" type="button" data-cmd="ls">ls</button>
-          <button class="cmd" type="button" data-cmd="ls -la">ls -la</button>
-          <button class="cmd" type="button" data-cmd="cat">cat</button>
-          <button class="cmd" type="button" data-cmd="echo">echo</button>
-          <button class="cmd" type="button" data-cmd="pwd">pwd</button>
-          <button class="cmd" type="button" data-cmd="open">open</button>
-          <button class="cmd" type="button" data-cmd="passwd">passwd</button>
-          <button class="cmd" type="button" data-cmd="ping">ping</button>
-          <button class="cmd" type="button" data-cmd="ps">ps</button>
-          <button class="cmd" type="button" data-cmd="users">users</button>
-          <button class="cmd" type="button" data-cmd="history">history</button>
-          <button class="cmd" type="button" data-cmd="sudo">sudo</button>
-          <button class="cmd" type="button" data-cmd="rm -rf /">rm -rf /</button>
-          <button class="cmd" type="button" data-cmd="time">time</button>
-          <button class="cmd" type="button" data-cmd="date">date</button>
-          <button class="cmd" type="button" data-cmd="weather">weather</button>
-          <button class="cmd" type="button" data-cmd="fortune">fortune</button>
-          <button class="cmd" type="button" data-cmd="uptime">uptime</button>
-          <button class="cmd" type="button" data-cmd="coffee">coffee</button>
-          <button class="cmd" type="button" data-cmd="man">man</button>
-          <button class="cmd" type="button" data-cmd="hello">hello</button>
-          <button class="cmd" type="button" data-cmd="who are you">who are you</button>
-          <button class="cmd" type="button" data-cmd="music">music</button>
-          <button class="cmd" type="button" data-cmd="clear">clear</button>
-          <button class="cmd" type="button" data-cmd="exit">exit</button>
+        <div class="cmd-list">
+          <span class="cmd">help</span>
+          <span class="cmd">whoami</span>
+          <span class="cmd">ls</span>
+          <span class="cmd">ls -la</span>
+          <span class="cmd">cat</span>
+          <span class="cmd">echo</span>
+          <span class="cmd">pwd</span>
+          <span class="cmd">open</span>
+          <span class="cmd">passwd</span>
+          <span class="cmd">ping</span>
+          <span class="cmd">ps</span>
+          <span class="cmd">users</span>
+          <span class="cmd">history</span>
+          <span class="cmd">sudo</span>
+          <span class="cmd">rm -rf /</span>
+          <span class="cmd">time</span>
+          <span class="cmd">date</span>
+          <span class="cmd">weather</span>
+          <span class="cmd">fortune</span>
+          <span class="cmd">uptime</span>
+          <span class="cmd">coffee</span>
+          <span class="cmd">man</span>
+          <span class="cmd">hello</span>
+          <span class="cmd">who are you</span>
+          <span class="cmd">music</span>
+          <span class="cmd">clear</span>
+          <span class="cmd">exit</span>
         </div>
       </aside>
     </div>
@@ -335,8 +332,8 @@
         let armed = false;
         const onGesture = (e) => {
           const t = e.target;
-          // кнопка звука в шапке и команда music сами управляют воспроизведением
-          if (t && t.closest && t.closest('#soundToggle, .cmd[data-cmd="music"]')) return;
+          // кнопка звука в шапке сама управляет воспроизведением
+          if (t && t.closest && t.closest('#soundToggle')) return;
           if (audio.paused) playMusic();
           // слушатели снимаются только по событию 'playing' — на тач-экранах
           // звук часто разрешается лишь на touchend/click, а не на pointerdown
@@ -468,18 +465,7 @@
         }
       });
 
-      const cmdList = document.getElementById('cmdList');
       const finePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-      if (cmdList) {
-        cmdList.addEventListener('click', (e) => {
-          const btn = e.target.closest ? e.target.closest('.cmd') : null;
-          if (!btn) return;
-          const c = btn.getAttribute('data-cmd');
-          if (c) run(c);
-          // на тач-экранах не открываем клавиатуру от нажатия на слово из списка
-          if (finePointer) input.focus({ preventScroll: true });
-        });
-      }
 
       // на десктопе клик по терминалу возвращает фокус в поле ввода;
       // на телефоне — только тап по строке с приглашением «$» (чтобы открыть клавиатуру осознанно)
