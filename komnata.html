@@ -78,7 +78,7 @@
 
     /* комната: консоль + список команд */
     .room{
-      display:grid; grid-template-columns:minmax(0, 1fr) 228px; gap:16px;
+      display:grid; grid-template-columns:minmax(0, 1fr) 236px; gap:16px;
       width:100%; align-items:stretch; text-align:left;
       animation:room-in .7s var(--ease) both;
     }
@@ -130,16 +130,16 @@
       color:var(--muted); font:600 9.5px/1 var(--mono); letter-spacing:.24em; text-transform:uppercase;
     }
     .cmds-title::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--red); box-shadow:0 0 10px var(--red); flex:none; }
-    .cmd-list{ display:flex; flex-direction:column; gap:2px; }
+    .cmd-list{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:2px 4px; }
     .cmd{
-      display:flex; align-items:center; gap:8px; width:100%; padding:8px 8px;
+      display:flex; align-items:center; gap:6px; width:100%; padding:7px 6px;
       border:0; border-radius:4px; background:transparent; color:#d6d1c8; text-align:left;
-      font:500 12.5px/1.4 var(--mono); letter-spacing:.02em; cursor:pointer;
+      font:500 11.5px/1.4 var(--mono); letter-spacing:.01em; cursor:pointer; white-space:nowrap;
       transition:background .2s, color .2s, transform .2s var(--ease);
     }
     .cmd::before{ content:"$"; color:var(--red); font-weight:700; }
-    .cmd:hover, .cmd:focus-visible{ background:rgba(255,43,43,.1); color:#fff; transform:translateX(3px); outline:none; }
-    .cmd:active{ transform:translateX(2px) scale(.98); }
+    .cmd:hover, .cmd:focus-visible{ background:rgba(255,43,43,.1); color:#fff; transform:translateX(2px); outline:none; }
+    .cmd:active{ transform:translateX(1px) scale(.98); }
 
     .hand{
       margin:26px 0 22px; color:#d8d2c8; transform:rotate(-1.5deg); text-align:center;
@@ -161,7 +161,7 @@
       .term-body{ height:clamp(280px, 40vh, 340px); font-size:11.5px; padding:14px; }
       .term-input{ font-size:11.5px; }
       .cmds{ padding:12px 10px 10px; }
-      .cmd-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:4px; }
+      .cmd-list{ grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:4px; }
       .cmd{ padding:8px 6px; font-size:11.5px; }
     }
     @media (max-width: 560px){
@@ -220,8 +220,15 @@
           <button class="cmd" type="button" data-cmd="whoami">whoami</button>
           <button class="cmd" type="button" data-cmd="ls">ls</button>
           <button class="cmd" type="button" data-cmd="cat">cat</button>
+          <button class="cmd" type="button" data-cmd="echo">echo</button>
           <button class="cmd" type="button" data-cmd="ping">ping</button>
+          <button class="cmd" type="button" data-cmd="ps">ps</button>
+          <button class="cmd" type="button" data-cmd="users">users</button>
+          <button class="cmd" type="button" data-cmd="history">history</button>
           <button class="cmd" type="button" data-cmd="sudo">sudo</button>
+          <button class="cmd" type="button" data-cmd="time">time</button>
+          <button class="cmd" type="button" data-cmd="weather">weather</button>
+          <button class="cmd" type="button" data-cmd="fortune">fortune</button>
           <button class="cmd" type="button" data-cmd="music">music</button>
           <button class="cmd" type="button" data-cmd="clear">clear</button>
           <button class="cmd" type="button" data-cmd="exit">exit</button>
@@ -330,25 +337,39 @@
       const termBody = document.getElementById('termBody');
       if (!form || !input || !out) return;
 
+      const HELP_ORDER = ['help', 'whoami', 'ls', 'cat', 'echo', 'ping', 'ps', 'users', 'history', 'sudo', 'time', 'weather', 'fortune', 'music', 'clear', 'exit'];
       const COMMANDS = {
-        help:   () => 'доступно: help, whoami, ls, cat, ping, sudo, music, clear, exit',
-        whoami: () => 'гость',
-        ls:     () => 'тишина   дверь   ты',
-        cat:    () => 'здесь пусто. почти.',
-        ping:   () => 'нет ответа. как обычно.',
-        sudo:   () => 'прав нет. ни у кого нет.',
-        music:  () => (toggleMusic() ? 'звук: вкл' : 'звук: выкл'),
-        exit:   () => 'выхода нет.'
+        help:    () => 'доступно: ' + HELP_ORDER.join(', '),
+        whoami:  () => 'гость',
+        ls:      () => 'тишина   дверь   ты',
+        cat:     () => 'здесь пусто. почти.',
+        ping:    () => 'нет ответа. как обычно.',
+        ps:      () => 'тишина   дверь   наблюдатель',
+        users:   () => 'ты   и ещё кто-то',
+        history: () => 'твоя история никого не интересует.',
+        sudo:    () => 'прав нет. ни у кого нет.',
+        time:    () => '03:33. всегда.',
+        weather: () => 'темно. как обычно.',
+        fortune: () => 'хороших людей не бывает.',
+        music:   () => (toggleMusic() ? 'звук: вкл' : 'звук: выкл'),
+        exit:    () => 'выхода нет.'
       };
       const SECRET = {
         'rm -rf /': 'смешно.',
         'rm -rf': 'смешно.',
         'hello': 'мы не здороваемся.',
         'hi': 'мы не здороваемся.',
+        'привет': 'мы не здороваемся.',
         'open': 'дверь и так открыта.',
         'pwd': '/komnata',
-        'date': 'сейчас всегда ночь.',
-        'who are you': 'тот, кто смотрит.'
+        'date': 'сегодня. как и всегда.',
+        'who are you': 'тот, кто смотрит.',
+        'кто ты': 'тот, кто смотрит.',
+        'ls -la': '.   ..   тишина   дверь   ты   .наблюдатель',
+        'coffee': 'кофе кончился. как и терпение.',
+        'man': 'страницы вырваны.',
+        'uptime': 'комната не спит очень давно.',
+        'cat /etc/passwd': 'тебе не понравится.'
       };
       const history = [];
       let hIdx = 0;
@@ -394,6 +415,10 @@
         }
         if (key === 'cat') {
           addLine(COMMANDS.cat(), 'line--out');
+          return;
+        }
+        if (key === 'echo') {
+          addLine(raw.replace(/^echo\s*/i, '') || 'тишина', 'line--out');
           return;
         }
         if (Object.prototype.hasOwnProperty.call(COMMANDS, key)) {

@@ -389,6 +389,20 @@ button{ font-family: inherit; }
 .hero-eyes--inline{ display: none; width: min(72vw, 220px); margin-top: 24px; transform: rotate(-3deg); }
 .hero-eyes--inline:hover{ transform: rotate(-1deg) scale(1.04); }
 
+/* маленькая подсказка «нажми» на фото */
+.eyes-hint{
+  position: absolute; right: 4px; bottom: -11px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 8px 4px 6px; border-radius: 999px;
+  background: #0b0b0b; border: 1px solid rgba(255,43,43,.62); color: var(--ink);
+  font: 700 8.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0,0,0,.7), 0 0 18px rgba(255,43,43,.25);
+  pointer-events: none; transition: background .25s, color .25s, border-color .25s;
+}
+.eyes-hint i{ display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); animation: pulse-dot 1.8s ease-in-out infinite; }
+.hero-eyes:hover .eyes-hint{ background: var(--red); border-color: var(--red); color: #0a0303; }
+.hero-eyes:hover .eyes-hint i{ background: #0a0303; box-shadow: none; }
+
 /* затемнение при переходе в комнату */
 .eye-enter{
   position: fixed; inset: 0; z-index: 390; background: #000;
