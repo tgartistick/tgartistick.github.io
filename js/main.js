@@ -376,6 +376,21 @@
   // трек стартует сам при первом взаимодействии со страницей
   startAudio();
 
+  /* ---------- глаза ведут в комнату ---------- */
+  const eyesLinks = $$('.js-eyes');
+  let eyeLeaving = false;
+  eyesLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const href = link.getAttribute('href');
+      if (!href || eyeLeaving) return;
+      e.preventDefault();
+      eyeLeaving = true;
+      body.classList.add('eye-on');
+      setTimeout(() => { window.location.href = href; }, reduceMotion ? 40 : 460);
+    });
+  });
+
   /* ---------- клавиатура ---------- */
   document.addEventListener('keydown', (e) => {
     const t = e.target;

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <noscript>
     <style>
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -35,6 +35,7 @@
   <div class="fx fx-vignette" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="eye-enter" aria-hidden="true"></div>
 
   <!-- шапка -->
   <header class="site-head" id="siteHead">
@@ -61,10 +62,10 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-bg-word" aria-hidden="true">ARTISTICK</div>
 
-      <figure class="hero-eyes hero-eyes--float" aria-hidden="true">
-        <span class="tape"></span>
-        <img src="assets/img/eyes.jpg" alt="" width="750" height="300">
-      </figure>
+      <a class="hero-eyes hero-eyes--float js-eyes" href="komnata.html" aria-label="Глаза — открыть комнату">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/img/eyes.jpg" alt="Пиксельные глаза" width="750" height="300">
+      </a>
 
       <div class="hero-float hero-float--right" aria-hidden="true">
         <div class="orb"><img src="assets/img/artistick-logo-bright.jpg" alt="" width="640" height="640"></div>
@@ -104,10 +105,10 @@
           <span class="status-hint" aria-hidden="true">↻</span>
         </button>
 
-        <figure class="hero-eyes hero-eyes--inline" aria-hidden="true">
-          <span class="tape"></span>
-          <img src="assets/img/eyes.jpg" alt="" width="750" height="300" loading="lazy">
-        </figure>
+        <a class="hero-eyes hero-eyes--inline js-eyes" href="komnata.html" aria-label="Глаза — открыть комнату">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/img/eyes.jpg" alt="Пиксельные глаза" width="750" height="300" loading="lazy">
+        </a>
       </div>
 
       <a class="scroll-hint" href="#links" aria-label="Листай вниз">листай вниз <span aria-hidden="true">↓</span></a>
@@ -329,6 +330,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

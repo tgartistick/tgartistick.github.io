@@ -358,21 +358,43 @@ button{ font-family: inherit; }
 }
 @keyframes floaty{ from{ translate: 0 -6px; } to{ translate: 0 8px; } }
 
-/* фото с глазами */
+/* фото с глазами — ссылка в комнату */
 .hero-eyes{
-  margin: 0; position: relative; background: #f4f1ea; padding: 10px 10px 12px;
+  display: block; margin: 0; position: relative; background: #f4f1ea; padding: 10px 10px 12px;
   box-shadow: 0 24px 50px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.08);
+  text-decoration: none; cursor: pointer;
+  transition: transform .5s var(--ease), box-shadow .4s;
 }
-.hero-eyes img{ display: block; width: 100%; height: auto; filter: contrast(1.06); }
+.hero-eyes img{
+  display: block; width: 100%; height: auto; filter: contrast(1.06);
+  transition: transform .5s var(--ease), filter .4s;
+}
+.hero-eyes:hover{
+  box-shadow: 0 28px 60px -16px rgba(0,0,0,.9), 0 0 0 1px rgba(255,43,43,.6), 0 0 60px rgba(255,43,43,.35);
+}
+.hero-eyes:hover img{ filter: contrast(1.12) brightness(1.04); animation: eyes-twitch .55s steps(2) 1; }
+@keyframes eyes-twitch{
+  0%, 100%{ transform: scale(1.04) translate(0,0); }
+  25%{ transform: scale(1.06) translate(-3px,1px); }
+  50%{ transform: scale(1.04) translate(3px,-1px); }
+  75%{ transform: scale(1.05) translate(-1px,0); }
+}
 .hero-eyes .tape{ width: 86px; height: 24px; top: -12px; background: rgba(255,227,160,.55); }
 .hero-eyes--float{
   position: absolute; z-index: 3; left: clamp(24px, 3.8vw, 76px); top: 64%;
   width: clamp(190px, 16vw, 240px); transform: translateY(-40%) rotate(-5deg);
   animation: floaty 7s ease-in-out infinite alternate;
-  transition: transform .5s var(--ease);
 }
 .hero-eyes--float:hover{ transform: translateY(-44%) rotate(-1deg) scale(1.03); animation-play-state: paused; }
 .hero-eyes--inline{ display: none; width: min(72vw, 220px); margin-top: 24px; transform: rotate(-3deg); }
+.hero-eyes--inline:hover{ transform: rotate(-1deg) scale(1.04); }
+
+/* затемнение при переходе в комнату */
+.eye-enter{
+  position: fixed; inset: 0; z-index: 390; background: #000;
+  opacity: 0; pointer-events: none; transition: opacity .42s ease;
+}
+body.eye-on .eye-enter{ opacity: 1; }
 
 @media (max-width: 1140px){
   .hero-float, .hero-sticker, .hero-eyes--float{ display: none; }
