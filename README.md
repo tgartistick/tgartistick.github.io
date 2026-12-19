@@ -27,7 +27,8 @@ komnata.html                скрытая страница, куда ведут
 css/style.css               стили и анимации
 js/main.js                  звук, визуализатор, эффекты
 assets/
-  audio/tuesday-sinister-larp-sped-up.mp3
+  audio/tuesday-sinister-larp-sped-up.mp3   трек главной
+  audio/komnata.mp3                         отдельный трек комнаты
   img/avatar.jpg                       аватарка artistick (жёлтый смайл)
   img/artistick-logo-bright.jpg        аватарка переходника (осветлённая)
   img/hate-people-love-larp.png        полароид из манифеста
@@ -80,7 +81,7 @@ GitHub Pages кеширует все файлы (даже `index.html`) на 10 
 
 ## Кредиты
 
-- Музыка: **Ascend, decaying — Tuesday (Sinister Larp – Sped Up)** (файл предоставлен владельцем сайта).
+- Музыка: трек для главной предоставлен владельцем сайта; отдельный трек для комнаты лежит в `assets/audio/komnata.mp3` (без метаданных).
 - Стикер: [GIPHY](https://giphy.com).
 - Шрифты: Google Fonts — Unbounded, JetBrains Mono, Caveat.
 

@@ -26,7 +26,7 @@
       margin:0; min-height:100vh; min-height:100svh; overflow-x:clip;
       display:flex; flex-direction:column; align-items:center;
       background:
-        radial-gradient(760px 520px at 50% 30%, rgba(255,43,43,.15), transparent 65%),
+        radial-gradient(820px 560px at 50% 24%, rgba(255,43,43,.13), transparent 65%),
         radial-gradient(1100px 700px at 50% 115%, rgba(255,43,43,.07), transparent 70%),
         var(--bg);
       color:var(--ink); font-family:var(--mono); font-size:15px; line-height:1.6;
@@ -71,86 +71,81 @@
     .sound.muted span{ color:var(--red); }
 
     .wrap{
-      position:relative; z-index:2; width:100%; max-width:900px; margin:0 auto;
-      padding:clamp(10px,3vh,30px) 20px 54px;
-      display:flex; flex-direction:column; align-items:center; text-align:center;
-    }
-    .title{
-      position:relative; display:inline-block; margin:0 0 clamp(20px,3.4vh,34px);
-      font-family:var(--display); font-weight:900; text-transform:uppercase;
-      font-size:clamp(1.42rem, 7.3vw, 4.6rem); line-height:.92; letter-spacing:-.035em;
-      color:var(--red); text-shadow:0 0 70px rgba(255,43,43,.45);
-      animation:title-in .9s var(--ease) both;
-    }
-    @keyframes title-in{ from{ opacity:0; transform:translateY(14px) scale(.98); filter:blur(6px); } to{ opacity:1; transform:none; filter:none; } }
-    .title::before, .title::after{
-      content:attr(data-text); position:absolute; inset:0; pointer-events:none; opacity:0;
-    }
-    .title::before{ color:var(--ink); animation:gl-a 5.5s steps(1) infinite; }
-    .title::after{ color:#29d3ff; animation:gl-b 5.5s steps(1) infinite; }
-    @keyframes gl-a{
-      0%, 84%, 100%{ opacity:0; transform:translate(0); clip-path:inset(0 0 100% 0); }
-      85%{ opacity:.85; transform:translate(-6px,2px); clip-path:inset(10% 0 64% 0); }
-      88%{ opacity:.85; transform:translate(6px,-2px); clip-path:inset(46% 0 28% 0); }
-      91%{ opacity:.85; transform:translate(-4px,1px); clip-path:inset(72% 0 10% 0); }
-      94%{ opacity:0; transform:translate(0); clip-path:inset(0 0 100% 0); }
-    }
-    @keyframes gl-b{
-      0%, 84%, 100%{ opacity:0; transform:translate(0); clip-path:inset(100% 0 0 0); }
-      86%{ opacity:.7; transform:translate(5px,-2px); clip-path:inset(54% 0 22% 0); }
-      89%{ opacity:.7; transform:translate(-5px,2px); clip-path:inset(16% 0 62% 0); }
-      92%{ opacity:.7; transform:translate(4px,-1px); clip-path:inset(38% 0 44% 0); }
-      95%{ opacity:0; transform:translate(0); clip-path:inset(100% 0 0 0); }
+      position:relative; z-index:2; width:100%; max-width:960px; margin:0 auto;
+      padding:clamp(16px,5vh,54px) 20px 54px;
+      display:flex; flex-direction:column; align-items:center;
     }
 
-    .photo{
-      position:relative; margin:0 0 clamp(22px,4vh,36px); width:min(78vw, 380px);
-      background:#f4f1ea; padding:12px 12px 14px; transform:rotate(-2.5deg);
-      box-shadow:0 30px 64px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08), 0 0 90px -24px rgba(255,43,43,.35);
-      animation:jitter 7s steps(1) infinite;
+    /* комната: консоль + список команд */
+    .room{
+      display:grid; grid-template-columns:minmax(0, 1fr) 228px; gap:16px;
+      width:100%; align-items:stretch; text-align:left;
+      animation:room-in .7s var(--ease) both;
     }
-    .photo img{ display:block; width:100%; height:auto; filter:contrast(1.08); }
-    .tape{
-      position:absolute; top:-14px; left:50%; width:108px; height:28px; z-index:2;
-      transform:translateX(-50%) rotate(-2deg); background:rgba(255,227,160,.55);
-      clip-path:polygon(2% 12%, 98% 0%, 100% 86%, 96% 100%, 3% 90%, 0% 30%);
-    }
-    @keyframes jitter{
-      0%, 100%{ transform:rotate(-2.5deg) translate(0,0); }
-      91%{ transform:rotate(-2.5deg) translate(0,0); }
-      92%{ transform:rotate(-2deg) translate(-3px,1px); }
-      93%{ transform:rotate(-3deg) translate(3px,-1px); }
-      94%{ transform:rotate(-2.5deg) translate(-1px,0); }
-      95%{ transform:rotate(-2.5deg) translate(0,0); }
-    }
+    @keyframes room-in{ from{ opacity:0; transform:translateY(16px); filter:blur(5px); } to{ opacity:1; transform:none; filter:none; } }
 
     .term{
-      width:min(100%, 620px); margin:0 0 22px; text-align:left; overflow:hidden;
+      display:flex; flex-direction:column; min-width:0; overflow:hidden;
       background:#090909; border:1px solid var(--line); border-radius:6px;
-      box-shadow:0 24px 50px -26px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.04);
+      box-shadow:0 30px 60px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.04), 0 0 80px -40px rgba(255,43,43,.35);
     }
-    .term-bar{ display:flex; align-items:center; gap:12px; padding:10px 14px; background:#0c0c0c; border-bottom:1px solid var(--line-soft); }
+    .term-bar{ display:flex; align-items:center; gap:12px; padding:10px 14px; background:#0c0c0c; border-bottom:1px solid var(--line-soft); flex:none; }
     .dots{ display:inline-flex; gap:6px; }
     .dots i{ display:block; width:9px; height:9px; border-radius:50%; background:#2a2a2a; }
     .dots i:first-child{ background:var(--red); }
     .term-title{ color:var(--dim); font:500 10px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; }
-    .term-body{ padding:16px 18px 18px; font:400 12.5px/1.95 var(--mono); color:#d6d1c8; overflow-x:auto; }
-    .term-body p{ margin:0; opacity:0; animation:line-in .45s var(--ease) both; animation-delay:calc(var(--n,1) * .34s + .35s); }
-    @keyframes line-in{
-      from{ opacity:0; transform:translateY(5px); filter:blur(3px); }
-      to{ opacity:1; transform:none; filter:none; }
+
+    .term-body{
+      height:clamp(300px, 46vh, 392px); padding:16px 18px 14px;
+      display:flex; flex-direction:column; min-height:0;
+      font:400 12.5px/1.85 var(--mono); color:#d6d1c8;
+      cursor:text;
     }
-    .term-body .p{ color:var(--red); font-weight:700; margin-right:6px; }
-    .term-body .out{ color:#efeae0; }
-    .term-body .c{ color:var(--dim); }
-    .cursor{ display:inline-block; color:var(--red); animation:blink 1.1s steps(2,start) infinite; }
-    @keyframes blink{ 50%{ opacity:0; } }
+    .term-out{ flex:1; min-height:0; overflow-y:auto; padding-right:6px; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.16) transparent; }
+    .term-out::-webkit-scrollbar{ width:6px; }
+    .term-out::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.16); border-radius:3px; }
+    .line{ margin:0; white-space:pre-wrap; word-break:break-word; animation:line-in .28s var(--ease) both; }
+    @keyframes line-in{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
+    .line .p{ color:var(--red); font-weight:700; margin-right:6px; }
+    .line--cmd{ color:#efeae0; }
+    .line--out{ color:#cfcac2; }
+    .line--dim{ color:var(--dim); }
+    .line--warn{ color:#ff7b7b; }
+
+    .prompt{ display:flex; align-items:center; gap:8px; margin-top:6px; padding-top:8px; border-top:1px solid var(--line-soft); flex:none; }
+    .prompt .p{ color:var(--red); font-weight:700; }
+    .term-input{
+      flex:1; min-width:0; padding:0; border:0; outline:0; background:transparent;
+      color:var(--ink); font:500 12.5px/1.85 var(--mono); letter-spacing:.02em; caret-color:var(--red);
+    }
+    .term-input::placeholder{ color:#3a3835; }
+
+    .cmds{
+      display:flex; flex-direction:column; min-width:0; padding:14px 10px 12px;
+      background:#090909; border:1px solid var(--line); border-radius:6px;
+      box-shadow:0 30px 60px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .cmds-title{
+      display:flex; align-items:center; gap:8px; margin:0 0 8px; padding:0 8px;
+      color:var(--muted); font:600 9.5px/1 var(--mono); letter-spacing:.24em; text-transform:uppercase;
+    }
+    .cmds-title::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--red); box-shadow:0 0 10px var(--red); flex:none; }
+    .cmd-list{ display:flex; flex-direction:column; gap:2px; }
+    .cmd{
+      display:flex; align-items:center; gap:8px; width:100%; padding:8px 8px;
+      border:0; border-radius:4px; background:transparent; color:#d6d1c8; text-align:left;
+      font:500 12.5px/1.4 var(--mono); letter-spacing:.02em; cursor:pointer;
+      transition:background .2s, color .2s, transform .2s var(--ease);
+    }
+    .cmd::before{ content:"$"; color:var(--red); font-weight:700; }
+    .cmd:hover, .cmd:focus-visible{ background:rgba(255,43,43,.1); color:#fff; transform:translateX(3px); outline:none; }
+    .cmd:active{ transform:translateX(2px) scale(.98); }
 
     .hand{
-      margin:0 0 26px; color:#d8d2c8; transform:rotate(-1.5deg);
-      font:700 clamp(1.3rem, 2.4vw, 1.65rem)/1.25 var(--hand);
+      margin:26px 0 22px; color:#d8d2c8; transform:rotate(-1.5deg); text-align:center;
+      font:700 clamp(1.25rem, 2.2vw, 1.55rem)/1.25 var(--hand);
     }
-    .actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:28px; }
+    .actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
     .btn{
       display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 22px; border-radius:2px;
       border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.02); color:var(--ink);
@@ -160,19 +155,25 @@
     .btn:hover{ transform:translateY(-2px); border-color:var(--red); color:var(--red); background:rgba(255,43,43,.06); }
     .btn--red{ background:var(--red); border-color:transparent; color:#0a0303; box-shadow:0 10px 40px -12px rgba(255,43,43,.7); }
     .btn--red:hover{ background:#fff; color:#000; border-color:transparent; }
-    .sign{ margin:0; color:var(--dim); font:500 9.5px/1.6 var(--mono); letter-spacing:.24em; text-transform:uppercase; }
 
+    @media (max-width: 720px){
+      .room{ grid-template-columns:minmax(0, 1fr); gap:12px; }
+      .term-body{ height:clamp(280px, 40vh, 340px); font-size:11.5px; padding:14px; }
+      .term-input{ font-size:11.5px; }
+      .cmds{ padding:12px 10px 10px; }
+      .cmd-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:4px; }
+      .cmd{ padding:8px 6px; font-size:11.5px; }
+    }
     @media (max-width: 560px){
-      .term-body{ font-size:11px; padding:14px 14px 16px; }
       .sound span{ display:none; }
       .sound{ padding:9px 10px; }
       .btn{ width:100%; max-width:340px; }
       .actions{ width:100%; flex-direction:column; align-items:center; }
+      .wrap{ padding-top:20px; }
     }
     @media (prefers-reduced-motion: reduce){
       *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
-      .term-body p{ opacity:1; }
-      .fx--grain, .photo, .title::before, .title::after{ animation:none !important; }
+      .fx--grain, .room{ animation:none !important; }
     }
   </style>
 </head>
@@ -194,27 +195,38 @@
   </header>
 
   <main class="wrap">
-    <h1 class="title" data-text="ВАС ЗАМЕТИЛИ.">ВАС ЗАМЕТИЛИ.</h1>
+    <div class="room">
+      <section class="term" id="term" aria-label="Консоль комнаты">
+        <div class="term-bar" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="term-title">artistick@komnata: ~</span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div class="term-out" id="termOut" role="log" aria-live="polite">
+            <p class="line line--dim">komnata // терминал</p>
+            <p class="line line--out">введи команду из списка.</p>
+          </div>
+          <form class="prompt" id="termForm" autocomplete="off">
+            <label class="p" for="termInput">$</label>
+            <input class="term-input" id="termInput" name="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" aria-label="Ввод команды">
+          </form>
+        </div>
+      </section>
 
-    <figure class="photo">
-      <span class="tape" aria-hidden="true"></span>
-      <img src="assets/img/eyes.jpg" alt="Пиксельные глаза, которые смотрят прямо на тебя" width="750" height="300">
-    </figure>
-
-    <div class="term" role="img" aria-label="Терминал: ls — ты; whoami — гость, нашёл глаза — нашёл комнату; cat README — здесь пусто, почти.">
-      <div class="term-bar" aria-hidden="true">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="term-title">artistick@komnata: ~</span>
-      </div>
-      <div class="term-body">
-        <p style="--n:1"><span class="p">$</span> ls</p>
-        <p class="out" style="--n:2">ты</p>
-        <p style="--n:3"><span class="p">$</span> whoami</p>
-        <p class="out" style="--n:4">гость <span class="c">// нашёл глаза — нашёл комнату</span></p>
-        <p style="--n:5"><span class="p">$</span> cat README</p>
-        <p class="out" style="--n:6">здесь пусто. почти.</p>
-        <p style="--n:7"><span class="p">$</span> <span class="cursor" aria-hidden="true">▮</span></p>
-      </div>
+      <aside class="cmds" aria-label="Список команд">
+        <p class="cmds-title">команды</p>
+        <div class="cmd-list" id="cmdList">
+          <button class="cmd" type="button" data-cmd="help">help</button>
+          <button class="cmd" type="button" data-cmd="whoami">whoami</button>
+          <button class="cmd" type="button" data-cmd="ls">ls</button>
+          <button class="cmd" type="button" data-cmd="cat">cat</button>
+          <button class="cmd" type="button" data-cmd="ping">ping</button>
+          <button class="cmd" type="button" data-cmd="sudo">sudo</button>
+          <button class="cmd" type="button" data-cmd="music">music</button>
+          <button class="cmd" type="button" data-cmd="clear">clear</button>
+          <button class="cmd" type="button" data-cmd="exit">exit</button>
+        </div>
+      </aside>
     </div>
 
     <p class="hand">ты всё-таки нажал.</p>
@@ -223,87 +235,219 @@
       <a class="btn" href="index.html">← вернуться в переходник</a>
       <a class="btn btn--red" href="https://t.me/artistickperehod" target="_blank" rel="noopener">перейти в telegram ↗</a>
     </nav>
-
-    <p class="sign">komnata · вход только через глаза</p>
   </main>
 
-  <audio id="audio" src="assets/audio/tuesday-sinister-larp-sped-up.mp3" loop preload="auto"></audio>
+  <audio id="audio" src="assets/audio/komnata.mp3" loop preload="auto"></audio>
 
   <script>
     (() => {
-      const audio = document.getElementById('audio');
-      const btn = document.getElementById('soundToggle');
-      if (!audio) return;
+      'use strict';
 
+      /* ---------- музыка комнаты ---------- */
+      const audio = document.getElementById('audio');
+      const soundBtn = document.getElementById('soundToggle');
       const read = (k, fb) => { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } };
       const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-      const savedVol = parseFloat(read('artistick-vol', '70'));
-      audio.volume = isFinite(savedVol) ? Math.max(0, Math.min(100, savedVol)) / 100 : 0.7;
-      audio.muted = read('artistick-muted', '0') === '1';
+      if (audio) {
+        const savedVol = parseFloat(read('artistick-vol', '70'));
+        audio.volume = isFinite(savedVol) ? Math.max(0, Math.min(100, savedVol)) / 100 : 0.7;
+        audio.muted = read('artistick-muted', '0') === '1';
+      }
 
-      function sync() {
-        if (!btn) return;
-        const muted = audio.muted || audio.volume === 0;
-        btn.classList.toggle('muted', muted);
-        btn.setAttribute('aria-label', muted ? 'Включить звук' : 'Выключить звук');
-        const lbl = btn.querySelector('span');
+      function syncSound() {
+        if (!audio || !soundBtn) return;
+        const muted = audio.muted || audio.volume === 0 || audio.paused;
+        soundBtn.classList.toggle('muted', muted);
+        soundBtn.setAttribute('aria-label', muted ? 'Включить звук' : 'Выключить звук');
+        const lbl = soundBtn.querySelector('span');
         if (lbl) lbl.textContent = muted ? 'звук: выкл' : 'звук: вкл';
       }
-      sync();
 
-      function play() {
-        if (!audio.paused) return;
+      function playMusic() {
+        if (!audio || !audio.paused) return;
         const p = audio.play();
         if (p && p.catch) p.catch(() => {});
       }
+      function pauseMusic() {
+        if (audio && !audio.paused) audio.pause();
+      }
+      function toggleMusic() {
+        if (!audio) return false;
+        if (audio.paused) { playMusic(); return true; }
+        audio.pause();
+        return false;
+      }
 
-      if (btn) {
-        btn.addEventListener('click', () => {
-          if (audio.muted || audio.volume === 0) {
-            if (audio.volume === 0) audio.volume = 0.6;
-            audio.muted = false;
-          } else {
-            audio.muted = true;
-          }
+      if (audio) {
+        ['play', 'pause', 'playing', 'ended'].forEach((ev) => audio.addEventListener(ev, syncSound));
+        audio.addEventListener('volumechange', () => {
+          write('artistick-vol', Math.round(audio.volume * 100));
           write('artistick-muted', audio.muted ? '1' : '0');
-          sync();
+          syncSound();
+        });
+        if (soundBtn) {
+          soundBtn.addEventListener('click', () => {
+            if (audio.paused) {
+              if (audio.muted || audio.volume === 0) { if (audio.volume === 0) audio.volume = 0.6; audio.muted = false; }
+              playMusic();
+            } else if (audio.muted || audio.volume === 0) {
+              if (audio.volume === 0) audio.volume = 0.6;
+              audio.muted = false;
+            } else {
+              pauseMusic();
+            }
+            syncSound();
+          });
+        }
+        syncSound();
+
+        // пробуем запустить сразу; если браузер запретил — стартуем при первом клике/тапе/клавише
+        let armed = false;
+        const onGesture = () => {
+          if (audio.paused) playMusic();
+          disarm();
+        };
+        function disarm() {
+          if (!armed) return;
+          armed = false;
+          ['pointerdown', 'keydown', 'touchstart', 'touchend'].forEach((ev) => window.removeEventListener(ev, onGesture));
+        }
+        function arm() {
+          if (armed) return;
+          armed = true;
+          ['pointerdown', 'keydown', 'touchstart', 'touchend'].forEach((ev) => window.addEventListener(ev, onGesture, { passive: true }));
+        }
+        audio.addEventListener('playing', disarm);
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => { arm(); syncSound(); });
+      }
+
+      /* ---------- консоль ---------- */
+      const form = document.getElementById('termForm');
+      const input = document.getElementById('termInput');
+      const out = document.getElementById('termOut');
+      const termBody = document.getElementById('termBody');
+      if (!form || !input || !out) return;
+
+      const COMMANDS = {
+        help:   () => 'доступно: help, whoami, ls, cat, ping, sudo, music, clear, exit',
+        whoami: () => 'гость',
+        ls:     () => 'тишина   дверь   ты',
+        cat:    () => 'здесь пусто. почти.',
+        ping:   () => 'нет ответа. как обычно.',
+        sudo:   () => 'прав нет. ни у кого нет.',
+        music:  () => (toggleMusic() ? 'звук: вкл' : 'звук: выкл'),
+        exit:   () => 'выхода нет.'
+      };
+      const SECRET = {
+        'rm -rf /': 'смешно.',
+        'rm -rf': 'смешно.',
+        'hello': 'мы не здороваемся.',
+        'hi': 'мы не здороваемся.',
+        'open': 'дверь и так открыта.',
+        'pwd': '/komnata',
+        'date': 'сейчас всегда ночь.',
+        'who are you': 'тот, кто смотрит.'
+      };
+      const history = [];
+      let hIdx = 0;
+
+      function scrollDown() { out.scrollTop = out.scrollHeight; }
+
+      function addLine(text, cls, withPrompt) {
+        const p = document.createElement('p');
+        p.className = 'line ' + (cls || 'line--out');
+        if (withPrompt) {
+          const s = document.createElement('span');
+          s.className = 'p';
+          s.textContent = '$';
+          p.appendChild(s);
+          p.appendChild(document.createTextNode(' ' + text));
+        } else {
+          p.textContent = text;
+        }
+        out.appendChild(p);
+        scrollDown();
+        return p;
+      }
+
+      function run(rawValue) {
+        const raw = String(rawValue || '').trim();
+        if (!raw) return;
+        const norm = raw.toLowerCase().replace(/\s+/g, ' ');
+        const key = norm.split(' ')[0];
+
+        history.push(raw);
+        hIdx = history.length;
+
+        if (key === 'clear' && norm === 'clear') {
+          out.textContent = '';
+          return;
+        }
+
+        addLine(raw, 'line--cmd', true);
+
+        if (Object.prototype.hasOwnProperty.call(SECRET, norm)) {
+          addLine(SECRET[norm], 'line--out');
+          return;
+        }
+        if (key === 'cat') {
+          addLine(COMMANDS.cat(), 'line--out');
+          return;
+        }
+        if (Object.prototype.hasOwnProperty.call(COMMANDS, key)) {
+          addLine(COMMANDS[key](), 'line--out');
+          return;
+        }
+        addLine('неизвестная команда. нажми на слово из списка.', 'line--warn');
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        run(val);
+        input.focus({ preventScroll: true });
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') {
+          if (!history.length) return;
+          e.preventDefault();
+          hIdx = Math.max(0, hIdx - 1);
+          input.value = history[hIdx] || '';
+          setTimeout(() => { try { input.setSelectionRange(input.value.length, input.value.length); } catch (err) {} }, 0);
+        } else if (e.key === 'ArrowDown') {
+          if (!history.length) return;
+          e.preventDefault();
+          hIdx = Math.min(history.length, hIdx + 1);
+          input.value = history[hIdx] || '';
+        }
+      });
+
+      const cmdList = document.getElementById('cmdList');
+      if (cmdList) {
+        cmdList.addEventListener('click', (e) => {
+          const btn = e.target.closest ? e.target.closest('.cmd') : null;
+          if (!btn) return;
+          const c = btn.getAttribute('data-cmd');
+          if (c) run(c);
+          input.focus({ preventScroll: true });
         });
       }
 
-      audio.addEventListener('volumechange', () => {
-        write('artistick-vol', Math.round(audio.volume * 100));
-        write('artistick-muted', audio.muted ? '1' : '0');
-        sync();
+      // клик по терминалу всегда возвращает фокус в поле ввода
+      termBody.addEventListener('click', (e) => {
+        if (e.target === input) return;
+        if (window.getSelection && String(window.getSelection()).length) return; // не мешаем выделять текст
+        input.focus({ preventScroll: true });
       });
 
-      // пробуем запустить сразу; если браузер запретил — стартуем при первом клике/тапе/клавише
-      let armed = false;
-      function arm() {
-        if (armed) return;
-        armed = true;
-        ['pointerdown', 'keydown', 'touchstart', 'touchend'].forEach((ev) =>
-          window.addEventListener(ev, onGesture, { passive: true })
-        );
+      // на десктопе можно сразу печатать
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) {} }, 350);
       }
-      function onGesture() {
-        if (audio.paused) play();
-        if (!audio.paused) {
-          armed = false;
-          ['pointerdown', 'keydown', 'touchstart', 'touchend'].forEach((ev) =>
-            window.removeEventListener(ev, onGesture)
-          );
-        }
-      }
-      audio.addEventListener('playing', () => {
-        armed = false;
-        ['pointerdown', 'keydown', 'touchstart', 'touchend'].forEach((ev) =>
-          window.removeEventListener(ev, onGesture)
-        );
-      });
-
-      const p = audio.play();
-      if (p && p.catch) p.catch(() => arm());
     })();
   </script>
 </body>
