@@ -78,7 +78,7 @@
 
     /* комната: консоль + список команд */
     .room{
-      display:grid; grid-template-columns:minmax(0, 1fr) 236px; gap:16px;
+      display:grid; grid-template-columns:minmax(0, 1fr) 300px; gap:16px;
       width:100%; align-items:stretch; text-align:left;
       animation:room-in .7s var(--ease) both;
     }
@@ -96,7 +96,7 @@
     .term-title{ color:var(--dim); font:500 10px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; }
 
     .term-body{
-      height:clamp(300px, 46vh, 392px); padding:16px 18px 14px;
+      height:clamp(340px, 54vh, 470px); padding:16px 18px 14px;
       display:flex; flex-direction:column; min-height:0;
       font:400 12.5px/1.85 var(--mono); color:#d6d1c8;
       cursor:text;
@@ -121,20 +121,26 @@
     .term-input::placeholder{ color:#3a3835; }
 
     .cmds{
-      display:flex; flex-direction:column; min-width:0; padding:14px 10px 12px;
+      display:flex; flex-direction:column; min-width:0; min-height:0; padding:14px 8px 12px;
       background:#090909; border:1px solid var(--line); border-radius:6px;
       box-shadow:0 30px 60px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.04);
     }
     .cmds-title{
-      display:flex; align-items:center; gap:8px; margin:0 0 8px; padding:0 8px;
+      display:flex; align-items:center; gap:8px; margin:0 0 8px; padding:0 6px; flex:none;
       color:var(--muted); font:600 9.5px/1 var(--mono); letter-spacing:.24em; text-transform:uppercase;
     }
     .cmds-title::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--red); box-shadow:0 0 10px var(--red); flex:none; }
-    .cmd-list{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:2px 4px; }
+    .cmd-list{
+      flex:1; min-height:0; overflow-y:auto; align-content:start;
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:2px 4px;
+      scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.16) transparent;
+    }
+    .cmd-list::-webkit-scrollbar{ width:6px; }
+    .cmd-list::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.16); border-radius:3px; }
     .cmd{
-      display:flex; align-items:center; gap:6px; width:100%; padding:7px 6px;
+      display:flex; align-items:center; gap:5px; width:100%; padding:6px 5px;
       border:0; border-radius:4px; background:transparent; color:#d6d1c8; text-align:left;
-      font:500 11.5px/1.4 var(--mono); letter-spacing:.01em; cursor:pointer; white-space:nowrap;
+      font:500 11px/1.4 var(--mono); letter-spacing:0; cursor:pointer; white-space:nowrap;
       transition:background .2s, color .2s, transform .2s var(--ease);
     }
     .cmd::before{ content:"$"; color:var(--red); font-weight:700; }
@@ -161,8 +167,8 @@
       .term-body{ height:clamp(280px, 40vh, 340px); font-size:11.5px; padding:14px; }
       .term-input{ font-size:11.5px; }
       .cmds{ padding:12px 10px 10px; }
-      .cmd-list{ grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:4px; }
-      .cmd{ padding:8px 6px; font-size:11.5px; }
+      .cmd-list{ grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:4px; overflow:visible; }
+      .cmd{ padding:8px 6px; font-size:11px; }
     }
     @media (max-width: 560px){
       .sound span{ display:none; }
@@ -219,16 +225,27 @@
           <button class="cmd" type="button" data-cmd="help">help</button>
           <button class="cmd" type="button" data-cmd="whoami">whoami</button>
           <button class="cmd" type="button" data-cmd="ls">ls</button>
+          <button class="cmd" type="button" data-cmd="ls -la">ls -la</button>
           <button class="cmd" type="button" data-cmd="cat">cat</button>
           <button class="cmd" type="button" data-cmd="echo">echo</button>
+          <button class="cmd" type="button" data-cmd="pwd">pwd</button>
+          <button class="cmd" type="button" data-cmd="open">open</button>
+          <button class="cmd" type="button" data-cmd="passwd">passwd</button>
           <button class="cmd" type="button" data-cmd="ping">ping</button>
           <button class="cmd" type="button" data-cmd="ps">ps</button>
           <button class="cmd" type="button" data-cmd="users">users</button>
           <button class="cmd" type="button" data-cmd="history">history</button>
           <button class="cmd" type="button" data-cmd="sudo">sudo</button>
+          <button class="cmd" type="button" data-cmd="rm -rf /">rm -rf /</button>
           <button class="cmd" type="button" data-cmd="time">time</button>
+          <button class="cmd" type="button" data-cmd="date">date</button>
           <button class="cmd" type="button" data-cmd="weather">weather</button>
           <button class="cmd" type="button" data-cmd="fortune">fortune</button>
+          <button class="cmd" type="button" data-cmd="uptime">uptime</button>
+          <button class="cmd" type="button" data-cmd="coffee">coffee</button>
+          <button class="cmd" type="button" data-cmd="man">man</button>
+          <button class="cmd" type="button" data-cmd="hello">hello</button>
+          <button class="cmd" type="button" data-cmd="who are you">who are you</button>
           <button class="cmd" type="button" data-cmd="music">music</button>
           <button class="cmd" type="button" data-cmd="clear">clear</button>
           <button class="cmd" type="button" data-cmd="exit">exit</button>
@@ -337,39 +354,32 @@
       const termBody = document.getElementById('termBody');
       if (!form || !input || !out) return;
 
-      const HELP_ORDER = ['help', 'whoami', 'ls', 'cat', 'echo', 'ping', 'ps', 'users', 'history', 'sudo', 'time', 'weather', 'fortune', 'music', 'clear', 'exit'];
       const COMMANDS = {
-        help:    () => 'доступно: ' + HELP_ORDER.join(', '),
-        whoami:  () => 'гость',
-        ls:      () => 'тишина   дверь   ты',
-        cat:     () => 'здесь пусто. почти.',
-        ping:    () => 'нет ответа. как обычно.',
-        ps:      () => 'тишина   дверь   наблюдатель',
-        users:   () => 'ты   и ещё кто-то',
-        history: () => 'твоя история никого не интересует.',
-        sudo:    () => 'прав нет. ни у кого нет.',
-        time:    () => '03:33. всегда.',
-        weather: () => 'темно. как обычно.',
-        fortune: () => 'хороших людей не бывает.',
-        music:   () => (toggleMusic() ? 'звук: вкл' : 'звук: выкл'),
-        exit:    () => 'выхода нет.'
-      };
-      const SECRET = {
-        'rm -rf /': 'смешно.',
-        'rm -rf': 'смешно.',
-        'hello': 'мы не здороваемся.',
-        'hi': 'мы не здороваемся.',
-        'привет': 'мы не здороваемся.',
-        'open': 'дверь и так открыта.',
-        'pwd': '/komnata',
-        'date': 'сегодня. как и всегда.',
-        'who are you': 'тот, кто смотрит.',
-        'кто ты': 'тот, кто смотрит.',
-        'ls -la': '.   ..   тишина   дверь   ты   .наблюдатель',
-        'coffee': 'кофе кончился. как и терпение.',
-        'man': 'страницы вырваны.',
-        'uptime': 'комната не спит очень давно.',
-        'cat /etc/passwd': 'тебе не понравится.'
+        help:          () => 'все команды — в списке.',
+        whoami:        () => 'гость',
+        ls:            () => 'тишина   дверь   ты',
+        'ls -la':      () => '.   ..   тишина   дверь   ты   .наблюдатель',
+        cat:           () => 'здесь пусто. почти.',
+        ping:          () => 'нет ответа. как обычно.',
+        ps:            () => 'тишина   дверь   наблюдатель',
+        users:         () => 'ты   и ещё кто-то',
+        history:       () => 'твоя история никого не интересует.',
+        sudo:          () => 'прав нет. ни у кого нет.',
+        'rm -rf /':    () => 'смешно.',
+        time:          () => '03:33. всегда.',
+        date:          () => 'сегодня. как и всегда.',
+        weather:       () => 'темно. как обычно.',
+        fortune:       () => 'хороших людей не бывает.',
+        uptime:        () => 'комната не спит очень давно.',
+        coffee:        () => 'кофе кончился. как и терпение.',
+        man:           () => 'страницы вырваны.',
+        hello:         () => 'мы не здороваемся.',
+        'who are you': () => 'тот, кто смотрит.',
+        pwd:           () => '/komnata',
+        open:          () => 'дверь и так открыта.',
+        passwd:        () => 'тебе не понравится.',
+        music:         () => (toggleMusic() ? 'звук: вкл' : 'звук: выкл'),
+        exit:          () => 'выхода нет.'
       };
       const history = [];
       let hIdx = 0;
@@ -409,10 +419,6 @@
 
         addLine(raw, 'line--cmd', true);
 
-        if (Object.prototype.hasOwnProperty.call(SECRET, norm)) {
-          addLine(SECRET[norm], 'line--out');
-          return;
-        }
         if (key === 'cat') {
           addLine(COMMANDS.cat(), 'line--out');
           return;
@@ -421,8 +427,10 @@
           addLine(raw.replace(/^echo\s*/i, '') || 'тишина', 'line--out');
           return;
         }
-        if (Object.prototype.hasOwnProperty.call(COMMANDS, key)) {
-          addLine(COMMANDS[key](), 'line--out');
+        let fn = Object.prototype.hasOwnProperty.call(COMMANDS, norm) ? COMMANDS[norm] : null;
+        if (!fn && Object.prototype.hasOwnProperty.call(COMMANDS, key)) fn = COMMANDS[key];
+        if (fn) {
+          addLine(fn(), 'line--out');
           return;
         }
         addLine('неизвестная команда. нажми на слово из списка.', 'line--warn');
