@@ -22,6 +22,8 @@
 }
 
 *, *::before, *::after{ box-sizing: border-box; }
+html{ -webkit-tap-highlight-color: transparent; }
+a, button, input, label{ touch-action: manipulation; }
 
 html{
   scroll-behavior: smooth;
@@ -386,7 +388,7 @@ button{ font-family: inherit; }
   animation: floaty 7s ease-in-out infinite alternate;
 }
 .hero-eyes--float:hover{ transform: translateY(-44%) rotate(-1deg) scale(1.03); animation-play-state: paused; }
-.hero-eyes--inline{ display: none; width: min(72vw, 220px); margin-top: 24px; transform: rotate(-3deg); }
+.hero-eyes--inline{ display: none; width: min(72vw, 220px); margin-top: 44px; transform: rotate(-3deg); }
 .hero-eyes--inline:hover{ transform: rotate(-1deg) scale(1.04); }
 
 /* маленькая подсказка «нажми» на фото */
@@ -885,6 +887,17 @@ body.entered .playerbar{ transform: none; }
   color: var(--muted); font: 500 8.5px/1.5 var(--mono); letter-spacing: .2em; text-transform: uppercase;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* ждём первый тап — подсказка прямо в плеере, без всплывающих плашек */
+body.is-waiting .pb-title{ color: var(--red); }
+body.is-waiting .pb-play{
+  background: var(--red); color: #0a0303;
+  animation: wait-pulse 1.9s ease-out infinite;
+}
+@keyframes wait-pulse{
+  0%{ box-shadow: 0 0 0 0 rgba(255,43,43,.55); }
+  70%{ box-shadow: 0 0 0 11px rgba(255,43,43,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(255,43,43,0); }
+}
 .pb-progress{ flex: 1; display: flex; align-items: center; gap: 10px; min-width: 90px; }
 .pb-progress .range{ flex: 1; }
 .pb-time{
@@ -904,18 +917,6 @@ body.is-playing .pb-eq i{ animation-play-state: running; opacity: 1; }
 @keyframes eq{ 0%{ height: 20%; } 100%{ height: 100%; } }
 .playerbar .icon-btn{ width: 36px; height: 36px; }
 .pb-vol{ flex: none; width: 86px !important; }
-
-/* ---------- тост ---------- */
-.toast{
-  position: fixed; left: 50%; bottom: 112px; z-index: 260; max-width: calc(100vw - 32px);
-  padding: 11px 18px; border-radius: 4px; text-align: center;
-  background: #101010; border: 1px solid rgba(255,43,43,.5); color: var(--ink);
-  font: 500 10px/1.6 var(--mono); letter-spacing: .16em; text-transform: uppercase;
-  box-shadow: 0 18px 46px rgba(0,0,0,.7);
-  opacity: 0; visibility: hidden; transform: translate(-50%, 12px);
-  transition: opacity .3s, transform .3s var(--ease), visibility .3s;
-}
-.toast.show{ opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
 /* ============================================================
    адаптив
@@ -948,7 +949,6 @@ body.is-playing .pb-eq i{ animation-play-state: running; opacity: 1; }
   .pb-info .pb-sub{ display: none; }
   .playerbar .icon-btn{ display: none; }
   body.entered{ padding-bottom: 64px; }
-  .toast{ bottom: 78px; }
 }
 @media (max-width: 560px){
   .hero{ padding-top: calc(var(--head-h) + 18px); padding-bottom: 108px; }
@@ -956,16 +956,17 @@ body.is-playing .pb-eq i{ animation-play-state: running; opacity: 1; }
   .hero-cta{ width: 100%; flex-direction: column; align-items: stretch; max-width: 340px; }
   .hero-cta .btn{ width: 100%; padding: 15px 18px; font-size: 11.5px; }
   .status-chip{ letter-spacing: .12em; gap: 7px; padding: 8px 12px; }
-  .hero-eyes--inline{ width: min(66vw, 196px); margin-top: 20px; }
+  .hero-eyes--inline{ width: min(66vw, 196px); margin-top: 38px; }
   .polaroid{ padding: 10px 10px 54px; }
   .polaroid .hand{ font-size: 1.2rem; }
   .pola-meta{ display: none; }
   .collage-sticker--avatar{ right: 0; }
   .term-body{ font-size: 11px; padding: 14px 14px 16px; }
-  .track-aux{ gap: 8px; }
-  .track-aux .icon-btn{ width: 34px; height: 34px; }
-  input[type=range].range.range--vol{ width: 88px; }
-  .vol-label{ font-size: 9px; letter-spacing: .1em; }
+  .track-aux{ gap: 6px; }
+  .track-aux .icon-btn{ width: 32px; height: 32px; }
+  .track-aux .js-restart{ margin-left: auto; }
+  input[type=range].range.range--vol{ width: 74px; }
+  .vol-label{ font-size: 8.5px; letter-spacing: .04em; }
   .foot-mid{ align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 420px){

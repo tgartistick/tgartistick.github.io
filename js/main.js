@@ -21,24 +21,14 @@
     }
   };
 
-  /* ---------- тост ---------- */
-  const TOAST = $('#toast');
-  let toastTimer = null;
-  function toast(msg, ms = 2800) {
-    if (!TOAST) return;
-    TOAST.textContent = msg;
-    TOAST.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => TOAST.classList.remove('show'), ms);
-  }
-
   /* ---------- звук ---------- */
   const audio = $('#audio');
   const playBtns = $$('[data-play]');
   const seeks = $$('.js-seek');
   const vols = $$('.js-vol');
-  const muteBtns = $$('.js-mute, #soundToggle');
+  const muteBtns = $$('.js-mute');
   const soundToggle = $('#soundToggle');
+  const pbTitle = $('#pbTitle');
   const pbSub = $('#pbSub');
   const curLabels = $$('.js-time');
   const durLabels = $$('.js-dur');
@@ -48,27 +38,6 @@
   let audioStarted = false;
   let userHasGestured = false;
   let unlockArmed = false;
-  let audioHintTimer = null;
-
-  function showAudioHint() {
-    if (!TOAST) return;
-    TOAST.dataset.audioHint = '1';
-    TOAST.textContent = 'нажми в любом месте — включится музыка';
-    TOAST.classList.add('show');
-    clearTimeout(audioHintTimer);
-    audioHintTimer = setTimeout(() => {
-      TOAST.classList.remove('show');
-      TOAST.dataset.audioHint = '';
-    }, 7000);
-  }
-
-  function hideAudioHint() {
-    if (TOAST && TOAST.dataset.audioHint === '1') {
-      TOAST.classList.remove('show');
-      TOAST.dataset.audioHint = '';
-      clearTimeout(audioHintTimer);
-    }
-  }
 
   const fmt = (t) => {
     if (!isFinite(t) || t < 0) t = 0;
@@ -86,16 +55,19 @@
 
   function syncPlayState() {
     const playing = !audio.paused && !audio.ended;
+    const waiting = !audioStarted && !playing;
     body.classList.toggle('is-playing', playing);
+    body.classList.toggle('is-waiting', waiting);
     playBtns.forEach((b) => {
       b.classList.toggle('is-playing', playing);
       b.setAttribute('aria-label', playing ? 'Пауза' : 'Играть');
     });
-    if (pbSub) {
-      pbSub.textContent = playing
-        ? 'сейчас играет · на репите'
-        : (audioStarted ? 'на паузе · нажми ▶' : 'клик в любом месте включит музыку');
+    if (pbTitle) {
+      pbTitle.textContent = waiting
+        ? 'нажми — включу звук'
+        : (pbTitle.getAttribute('data-track') || '');
     }
+    if (pbSub) pbSub.textContent = playing ? 'сейчас играет · на репите' : 'на паузе · нажми ▶';
   }
 
   function syncMuteState() {
@@ -137,7 +109,8 @@
   function onFirstGesture(e) {
     userHasGestured = true;
     const t = e.target;
-    if (t && t.closest && t.closest('[data-play]')) return; // кнопки play запускают сами
+    // play-кнопки и звук в шапке запускают/переключают звук сами
+    if (t && t.closest && t.closest('[data-play], #soundToggle')) return;
     if (!audio.paused) return;
     startAudio();
   }
@@ -168,16 +141,15 @@
       p.then(() => {
         audioStarted = true;
         disarmUnlock();
-        hideAudioHint();
         syncPlayState();
       }).catch(() => {
         armUnlock();
-        showAudioHint();
         syncPlayState();
       });
     } else {
       audioStarted = true;
       disarmUnlock();
+      syncPlayState();
     }
   }
 
@@ -199,7 +171,6 @@
   audio.addEventListener('playing', () => {
     audioStarted = true;
     disarmUnlock();
-    hideAudioHint();
     syncPlayState();
   });
   audio.addEventListener('timeupdate', syncTime);
@@ -213,6 +184,21 @@
 
   playBtns.forEach((btn) => btn.addEventListener('click', togglePlay));
   muteBtns.forEach((btn) => btn.addEventListener('click', toggleMute));
+  if (soundToggle) {
+    soundToggle.addEventListener('click', () => {
+      if (audio.paused || audio.ended) {
+        // первый тап по звуку в шапке — сразу запускаем музыку со звуком
+        userHasGestured = true;
+        if (audio.muted || audio.volume === 0) {
+          if (audio.volume === 0) audio.volume = savedVol / 100 || 0.7;
+          audio.muted = false;
+        }
+        startAudio();
+      } else {
+        toggleMute();
+      }
+    });
+  }
 
   seeks.forEach((s) => {
     s.addEventListener('input', () => {
